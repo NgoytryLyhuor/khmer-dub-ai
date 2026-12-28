@@ -38,8 +38,8 @@ Local Windows-first pipeline for Chinese drama → Khmer-dubbed video.
 - Real ASR inference: `faster-whisper tiny` on `cpu/int8` transcribed a real synthesized English speech clip correctly. `cuda/float16` loaded the model but `transcribe()` failed with `RuntimeError: Library cublas64_12.dll is not found or cannot be loaded`. **GPU inference is NOT working here**; CTranslate2's `get_cuda_device_count() == 1` only proves device visibility.
 - Python 3.13 compatibility: core CLI/media/SQLite/Edge-TTS/Faster-Whisper CPU work. **Python 3.11 is recommended** for the full ML stack (`torch`, `pyannote.audio`, `demucs`) because 3.13 wheels are less reliable.
 - Test suite: `python -m pytest -q` → **20 passed** (9 original unit tests + 11 added tests), including:
-  - `tests/integration/test_media_pipeline.py` (5 tests): real FFmpeg extract/chunk/export duration checks, SQLite checkpoint/resume, audio mixing + Khmer SRT, global chunk timestamp continuity.
-  - `tests/integration/test_mocked_e2e.py` (6 tests): full pipeline with deterministic fake ASR/diarization/translation/TTS, DB stage completion, soft + hard subtitle export, resume without re-running ASR, loud diarization failure with no silent `SPEAKER_000` fallback, checksum/config fingerprint invalidation.
+  - `tests/integration/test_media_pipeline.py` (4 tests): real FFmpeg extract/chunk/export duration checks, SQLite checkpoint/resume, audio mixing + Khmer SRT, global chunk timestamp continuity.
+  - `tests/integration/test_mocked_e2e.py` (4 tests): full pipeline with deterministic fake ASR/diarization/translation/TTS, DB stage completion, soft + hard subtitle export, resume without re-running ASR, loud diarization failure with no silent `SPEAKER_000` fallback, checksum/config fingerprint invalidation.
   - `tests/unit/test_context_and_validation.py` (3 tests): batch context window, JSON validation, garbage rejection.
 - These tests prove **pipeline wiring, FFmpeg media handling, SQLite checkpoints/resume, and export validation**. They do **not** prove real ASR/diarization/translation quality on Chinese drama.
 
