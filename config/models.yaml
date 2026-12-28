@@ -1,0 +1,18 @@
+﻿providers:
+  gemini:
+    model: gemini-1.5-flash
+    endpoint: https://generativelanguage.googleapis.com/v1beta
+  deepseek:
+    model: deepseek-chat
+    endpoint: https://api.deepseek.com
+
+asr_models:
+  high_quality: large-v3
+  balanced: large-v3
+  low_resource: medium
+
+separation_models:
+  default: htdemucs
+  alternatives:
+    - htdemucs_ft
+    - mdx_extra

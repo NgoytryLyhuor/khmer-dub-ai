@@ -1,0 +1,21 @@
+﻿voices:
+  male:
+    provider: edge_tts
+    voice: km-KH-PisethNeural
+    rate: "+0%"
+    pitch: "+0Hz"
+  female:
+    provider: edge_tts
+    voice: km-KH-SreymomNeural
+    rate: "+0%"
+    pitch: "+0Hz"
+
+# Extra voices for manual assignment (Edge TTS Khmer has limited choices)
+available:
+  edge_tts:
+    - id: km-KH-PisethNeural
+      gender: male
+      locale: km-KH
+    - id: km-KH-SreymomNeural
+      gender: female
+      locale: km-KH

@@ -1,0 +1,84 @@
+﻿project:
+  name: khmer-ai-dubbing
+  data_dir: ./data
+  output_dir: ./output
+  log_dir: ./logs
+
+hardware:
+  profile: balanced # low-resource | balanced | high-quality
+  prefer_gpu: true
+  max_vram_gb: null
+  cpu_workers: 2
+
+audio:
+  chunk_minutes: 8
+  chunk_overlap_seconds: 15
+  sample_rate: 48000
+  channels: 2
+  extract_format: wav
+
+separation:
+  enabled: true
+  model: htdemucs
+  shifts: 1
+  overlap: 0.25
+  mode: voiceover # replace_dialogue | voiceover | original_plus_dub
+  keep_original_on_failure: true
+
+asr:
+  model: large-v3
+  fallback_model: medium
+  language: zh
+  beam_size: 5
+  vad_filter: true
+  word_timestamps: true
+  compute_type_gpu: float16
+  compute_type_cpu: int8
+
+diarization:
+  enabled: true
+  min_speakers: null
+  max_speakers: null
+  similarity_threshold: 0.78
+
+translation:
+  provider: gemini # gemini | deepseek
+  batch_size: 12
+  context_window: 6
+  max_retries: 5
+  timeout_seconds: 60
+  temperature: 0.2
+
+tts:
+  provider: edge_tts
+  validate_voices_on_start: true
+  max_concurrency: 2
+  max_retries: 5
+  timeout_seconds: 60
+  rate: "+0%"
+  pitch: "+0Hz"
+  max_stretch: 1.25
+  min_stretch: 0.85
+
+mixing:
+  dialogue_gain_db: 0
+  background_gain_db: -10
+  ducking_enabled: true
+  ducking_threshold: 0.05
+  ducking_ratio: 8
+  ducking_attack_ms: 50
+  ducking_release_ms: 300
+
+subtitles:
+  max_chars_per_line: 42
+  max_lines: 2
+  min_duration_seconds: 1.0
+  max_duration_seconds: 7.0
+  burn_in: false
+  font_name: "Khmer OS Battambang"
+
+export:
+  video_codec: copy
+  audio_codec: aac
+  audio_bitrate: 192k
+  subtitle_mode: soft # none | soft | hard
